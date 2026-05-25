@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Rita ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffe6f0, #fff);
+            color: #333;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #b0256b;
+            transform: scale(1.05);
+        }
+
+        .riddle-box {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .answer-btn {
+            display: block;
+            margin: 10px auto;
+            width: 250px;
+        }
+
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-bottom: 30px;
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>❤️ Para Rita ❤️</h1>
+
+    <p>
+        Ola amor,<br><br>
+
+        sabes que es a mulher da minha vida. Já levamos muitos anos juntos e quero que saibas que cada dia que passa te amo mais.
+        Quero que acredites em ti, na mesma maneira que acreditaste no nosso amor a mais de 30 anos.<br><br>
+
+        Recorda de esses tempos, do que construímos juntos.
+        Temos uma familia maravilhosa, isso é o efeito do nosso amor.<br><br>
+
+        Amo-te muito.
+    </p>
+
+    <button onclick="openMusic()">
+        Clica aqui se me amas ❤️
+    </button>
+
+    <br><br>
+
+    <img src="Rita1.jpg" alt="Rita 1">
+
+    <p>
+        Esta música foi a que esteve conosco no início,
+        e na realidade nao existe outra como tu.<br><br>
+
+        lembra-te que estamos sempre juntos,
+        no bom e no menos bom.
+        Mas estamos aqui com a nossa bela família.
+    </p>
+
+    <img src="Rita2.jpg" alt="Rita 2">
+
+    <p>
+        Por último tenho uma prenda para ti,
+        mas para isso deves descobrir onde está.
+        tens que seguir as pistas.
+    </p>
+
+    <button onclick="startRiddle()">
+        Começar as Adivinhas 🎁
+    </button>
+
+    <div id="riddleContainer" class="riddle-box hidden">
+        <h2 id="riddleQuestion"></h2>
+
+        <div id="answers"></div>
+
+        <div id="result"></div>
+    </div>
+
+    <div id="finalImage" class="hidden">
+        <h2>❤️ Encontraste a prenda ❤️</h2>
+        <img src="Rita3.jpg" alt="Rita 3">
+    </div>
+
+    <footer>
+        Feito com muito amor ❤️
+    </footer>
+
+</div>
+
+<script>
+
+    function openMusic() {
+        window.open(
+            "https://www.youtube.com/watch?v=R3ihv5ateWw&list=RDR3ihv5ateWw&start_radio=1",
+            "_blank"
+        );
+    }
+
+    const riddles = [
+        {
+            question: `Não sou quarto nem cozinha,
+nem casa de banho também.
+Sou o sítio do trabalho,
+onde a concentração vem.`,
+            answers: ["Sala", "Escritorio"],
+            correct: "Escritorio"
+        },
+
+        {
+            question: `Abro o olho por um instante,
+guardo momentos sem falar.
+Com um clique bem rápido,
+faço o tempo parar.`,
+            answers: ["Oculos", "Camara"],
+            correct: "Camara"
+        },
+
+        {
+            question: `Posso levar-te a castelos,
+ao espaço ou ao mar.
+Mas sem sair do lugar,
+tu consegues viajar.`,
+            answers: ["Carro", "Libro"],
+            correct: "Libro"
+        }
+    ];
+
+    let currentRiddle = 0;
+
+    function startRiddle() {
+        document.getElementById("riddleContainer").classList.remove("hidden");
+        showRiddle();
+    }
+
+    function showRiddle() {
+
+        const riddle = riddles[currentRiddle];
+
+        document.getElementById("riddleQuestion").innerText = riddle.question;
+
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        document.getElementById("result").innerText = "";
+
+        riddle.answers.forEach(answer => {
+
+            const btn = document.createElement("button");
+            btn.innerText = answer;
+            btn.classList.add("answer-btn");
+
+            btn.onclick = () => checkAnswer(answer);
+
+            answersDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(answer) {
+
+        const riddle = riddles[currentRiddle];
+        const result = document.getElementById("result");
+
+        if(answer === riddle.correct) {
+
+            result.style.color = "green";
+            result.innerText = "Correcta ❤️";
+
+            currentRiddle++;
+
+            if(currentRiddle < riddles.length) {
+
+                setTimeout(() => {
+                    showRiddle();
+                }, 1500);
+
+            } else {
+
+                setTimeout(() => {
+
+                    document.getElementById("riddleContainer").classList.add("hidden");
+                    document.getElementById("finalImage").classList.remove("hidden");
+
+                }, 1500);
+            }
+
+        } else {
+
+            result.style.color = "red";
+            result.innerText = "Errado ❌";
+        }
+    }
+
+</script>
+
+</body>
+</html>
